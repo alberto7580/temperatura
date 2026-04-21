@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Historial Humedad</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-button expand="full" color="danger" fill="outline" (click)="limpiar()">
+    Limpiar historial
+  </ion-button>
+
+  <ion-list *ngIf="registros.length > 0">
+    <ion-list-header>
+      <ion-label class="header-row">
+        <span>Valor (%)</span>
+        <span>Fecha</span>
+        <span>Hora</span>
+      </ion-label>
+    </ion-list-header>
+
+    <ion-item *ngFor="let r of registros">
+      <ion-label class="data-row">
+        <span>{{ r.valor }}%</span>
+        <span>{{ r.fecha }}</span>
+        <span>{{ r.hora }}</span>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <div class="empty-state" *ngIf="registros.length === 0">
+    <ion-icon name="water-outline"></ion-icon>
+    <p>No hay datos de humedad aún</p>
+  </div>
+
+</ion-content>

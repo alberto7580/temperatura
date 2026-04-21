@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Estadísticas Temperatura</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="stats-cards" *ngIf="registros.length > 0">
+    <ion-card color="danger">
+      <ion-card-content>
+        <div class="stat">
+          <span class="label">Máximo</span>
+          <span class="value">{{ maximo }}°C</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card color="success">
+      <ion-card-content>
+        <div class="stat">
+          <span class="label">Mínimo</span>
+          <span class="value">{{ minimo }}°C</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card color="warning">
+      <ion-card-content>
+        <div class="stat">
+          <span class="label">Promedio</span>
+          <span class="value">{{ promedio }}°C</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-card *ngIf="registros.length > 0">
+    <ion-card-header>
+      <ion-card-title>Gráfica de Temperatura</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <canvas id="chartEstTemp"></canvas>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="empty-state" *ngIf="registros.length === 0">
+    <ion-icon name="thermometer-outline"></ion-icon>
+    <p>No hay datos almacenados aún</p>
+    <p>Conecta el ESP32 para comenzar a recopilar datos</p>
+  </div>
+
+</ion-content>
